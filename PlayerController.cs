@@ -45,7 +45,10 @@ public class PlayerController : MonoBehaviour
         Vector2 mouseDelta = Mouse.current.delta.ReadValue();
 
         if (!characterController.isGrounded)
+        {
             jumped = false;
+
+        }
 
         currentMoveSpeed = runInput.IsPressed() ? RunningSpeed : WalkSpeed;
 
@@ -71,7 +74,7 @@ public class PlayerController : MonoBehaviour
         characterController.Move(moveDirection * Time.deltaTime);
     }
 
-    private void Jumped(InputAction.CallbackContext _)
+    private void Jumped(InputAction.CallbackContext callbackContext)
     {
         jumped = true;
     }
