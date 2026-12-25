@@ -14,11 +14,13 @@ public class PlayerController : MonoBehaviour
     private InputAction moveInput;
     private InputAction jumpInput;
 
+    private AudioSource source;
+
     private float currentMovement = 0f;
     private Vector3 moveDirection = Vector3.zero;
     private bool jumped = false;
 
-    private void Start()
+    void Start()
     {
         mainCamera = GetComponentInChildren<Camera>();
         characterController = GetComponent<CharacterController>();
@@ -32,9 +34,11 @@ public class PlayerController : MonoBehaviour
         currentMovement = WalkSpeed;
 
         jumpInput.started += Jumped;
+
+        source = GetComponent<AudioSource>();
     }
 
-    private void Update()
+    void Update()
     {
         Vector2 moveVector = moveInput.ReadValue<Vector2>();
         Vector2 mouseDelta = Mouse.current.delta.ReadValue();
@@ -42,7 +46,6 @@ public class PlayerController : MonoBehaviour
         if (!characterController.isGrounded)
         {
             jumped = false;
-
         }
 
         HandleMovement(moveVector);
@@ -71,5 +74,6 @@ public class PlayerController : MonoBehaviour
     {
         jumped = true;
     }
+
 
 }
