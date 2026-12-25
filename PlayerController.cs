@@ -41,7 +41,6 @@ public class PlayerController : MonoBehaviour
     void Update()
     {
         Vector2 moveVector = moveInput.ReadValue<Vector2>();
-        Vector2 mouseDelta = Mouse.current.delta.ReadValue();
 
         if (!characterController.isGrounded)
         {
