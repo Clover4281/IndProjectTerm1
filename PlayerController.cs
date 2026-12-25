@@ -4,42 +4,41 @@ using UnityEngine.InputSystem;
 [RequireComponent(typeof(CharacterController))]
 public class PlayerController : MonoBehaviour
 {
-    [SerializeField] private float WalkSpeed = 5f;
-    [SerializeField] private float RunningSpeed = 9f;
-
-    [SerializeField] private float JumpForce = 8f;
-    [SerializeField] private float Gravity = 20f;
+    [SerializeField] private float WalkSpeed = 5f; // walk speed
+    [SerializeField] private float Jump = 8f; // jump
+    [SerializeField] private float Gravity = 20f; // gravity
 
     private Camera mainCamera;
     private CharacterController characterController;
 
     private InputAction moveInput;
-    private InputAction runInput;
     private InputAction jumpInput;
 
-    private float currentMoveSpeed = 0f;
+    private AudioSource source;
+
+    private float currentMovement = 0f;
     private Vector3 moveDirection = Vector3.zero;
-    private float lookAngle = 0f;
     private bool jumped = false;
 
-    private void Start()
+    void Start()
     {
         mainCamera = GetComponentInChildren<Camera>();
         characterController = GetComponent<CharacterController>();
 
         moveInput = InputSystem.actions.FindAction("Move");
-        runInput = InputSystem.actions.FindAction("Sprint");
         jumpInput = InputSystem.actions.FindAction("Jump");
 
         Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible = false;
 
-        currentMoveSpeed = WalkSpeed;
+        currentMovement = WalkSpeed;
 
         jumpInput.started += Jumped;
+
+        source = GetComponent<AudioSource>();
     }
 
-    private void Update()
+    void Update()
     {
         Vector2 moveVector = moveInput.ReadValue<Vector2>();
         Vector2 mouseDelta = Mouse.current.delta.ReadValue();
@@ -47,10 +46,7 @@ public class PlayerController : MonoBehaviour
         if (!characterController.isGrounded)
         {
             jumped = false;
-
         }
-
-        currentMoveSpeed = runInput.IsPressed() ? RunningSpeed : WalkSpeed;
 
         HandleMovement(moveVector);
     }
@@ -62,10 +58,10 @@ public class PlayerController : MonoBehaviour
 
         float oldY = moveDirection.y;
 
-        Vector2 newSpeed = new Vector2(moveVector.y * currentMoveSpeed, moveVector.x * currentMoveSpeed);
+        Vector2 newSpeed = new Vector2(moveVector.y * currentMovement, moveVector.x * currentMovement);
 
         moveDirection = (forward * newSpeed.x) + (right * newSpeed.y);
-        moveDirection.y = (jumped && characterController.isGrounded) ? JumpForce : oldY;
+        moveDirection.y = (jumped && characterController.isGrounded) ? Jump : oldY;
 
         if (!characterController.isGrounded)
             moveDirection.y -= Gravity * Time.deltaTime;
@@ -78,5 +74,6 @@ public class PlayerController : MonoBehaviour
     {
         jumped = true;
     }
+
 
 }
